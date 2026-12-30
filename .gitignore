@@ -1,0 +1,4 @@
+node_modules/
+_edge-profile/
+_*.png
+_check.js

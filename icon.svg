@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0d5470"/>
+      <stop offset="1" stop-color="#1e8449"/>
+    </linearGradient>
+  </defs>
+  <rect width="192" height="192" rx="42" fill="url(#g)"/>
+  <circle cx="142" cy="50" r="22" fill="#ffcd5a"/>
+  <path d="M0 132 q22 -14 44 0 t44 0 t44 0 t44 0 t44 0" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".9"/>
+  <path d="M0 158 q22 -14 44 0 t44 0 t44 0 t44 0 t44 0" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".65"/>
+  <text x="96" y="106" font-family="Arial, Helvetica, sans-serif" font-size="46" font-weight="700" fill="#fff" text-anchor="middle">JEJU</text>
+</svg>
