@@ -245,7 +245,7 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid
       <input id="budgetIn" type="number" inputmode="decimal" step="100" min="0">
       <button class="mini primary" id="setBudget" type="button">保存</button>
     </div>
-    <div class="settings-note">固定已付 ¥3,321.59（机票/酒店/火车/打车/保险/流量卡/插头）；当地预算 ¥2,569.56（每日 ¥2,240 + 备用金 ¥329.56）；计划合计 ¥5,891.15，6K 内机动 ¥108.85。</div>
+    <div class="settings-note" id="planNote">固定已付 ¥3,321.59（机票/酒店/火车/打车/保险/流量卡/插头）；当地预算 ¥2,569.56（每日 ¥2,240 + 备用金 ¥329.56）。</div>
     <div class="settings-btns">
       <button class="mini" id="exportBtn" type="button">导出数据</button>
       <button class="mini" id="clearBtn" type="button">清空记录</button>
@@ -563,6 +563,9 @@ function render(){
   // 设置输入框（只在没有焦点时更新，避免打断输入）
   const budgetIn = $('budgetIn');
   if (document.activeElement !== budgetIn) budgetIn.value = state.totalBudget;
+  const plan = round2(PREPAID + LOCAL_BUDGET);
+  const buffer = round2(state.totalBudget - plan);
+  $('planNote').textContent = `固定已付 ${money(PREPAID)}（机票/酒店/火车/打车/保险/流量卡/插头）；当地预算 ${money(LOCAL_BUDGET)}（每日 ${money(DAILY_TOTAL)} + 备用金 ${money(RESERVE)}）；计划合计 ${money(plan)}；当前总预算机动 ${money(buffer)}。`;
 }
 
 function renderCatsOnly(){
