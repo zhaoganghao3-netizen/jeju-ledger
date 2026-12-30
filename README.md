@@ -16,6 +16,12 @@
 
 莲洞 → 咸德 → 牛岛 → 城山 → 榧子林 → 市区（乡下/海岸 → 市区）。
 
+## 打开方式
+
+线上：https://zhaoganghao3-netizen.github.io/jeju-ledger/
+
+手机浏览器打开后，可“添加到主屏幕”当 App 用；支持离线。
+
 ## 部署
 
 GitHub Pages，`main` 分支根目录。更新：`git add -A && git commit -m "update" && git push`。
