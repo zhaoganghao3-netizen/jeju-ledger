@@ -159,7 +159,7 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid
     <div class="route">莲洞 <i>→</i> 牛岛 <i>→</i> 东线 <i>→</i> 南线 <i>→</i> 市区</div>
     <div class="hero-meta">
       <span>2人</span>
-      <span>总预算 <b id="heroBudget">¥6,121.15</b></span>
+      <span>总预算 <b id="heroBudget">¥6,421.15</b></span>
       <span>牛岛/东线/南线 · 乡下 → 市区</span>
     </div>
   </div>
@@ -214,11 +214,11 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid
   <section class="card">
     <div class="card-head">
       <h2>总预算</h2>
-      <span class="hint" id="totalBudgetLabel">¥6,121.15</span>
+      <span class="hint" id="totalBudgetLabel">¥6,421.15</span>
     </div>
     <div class="stat-grid">
       <div><span>预算内已花</span><b id="totalSpent">¥1,122.44</b></div>
-      <div><span>预算内还剩</span><b id="totalLeft" class="good">¥4,998.71</b></div>
+      <div><span>预算内还剩</span><b id="totalLeft" class="good">¥5,298.71</b></div>
     </div>
     <div class="progress"><i id="totalBar"></i></div>
     <div class="total-sub" id="totalSub"></div>
@@ -227,7 +227,7 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid
 
   <details class="card settings fixed-card">
     <summary>大项预算 / 已付</summary>
-    <div class="settings-note">先只勾酒店已付；其他确定后再勾。改金额、勾“已付”；不勾不算已花。改金额或总预算后，每日预算会按原比例自动重算（备用金 ¥329.56 不变）。机票先按 ¥1,900（一人含回程托运）。</div>
+    <div class="settings-note">先只勾酒店已付；其他确定后再勾。改金额、勾“已付”；不勾不算已花。改金额或总预算后，每日预算会按原比例自动重算（备用金 ¥329.56 不变）。机票先按 ¥1,900（一人含回程托运）；小猫快艇已含在2/24每日预算，牛岛租车看情况、未单独列。</div>
     <div id="fixedList"></div>
     <div class="fixed-total">已付 <b id="fixedPaidTotal">¥1,122.44</b> · 待定 <b id="fixedPendingTotal">¥2,429.15</b></div>
   </details>
@@ -235,7 +235,7 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid
   <section class="card">
     <div class="card-head">
       <h2>每日预算</h2>
-      <span class="hint" id="dailyTotalHint">每日合计 ¥2,240</span>
+      <span class="hint" id="dailyTotalHint">每日合计 ¥2,540</span>
     </div>
     <div class="day-list" id="dayList"></div>
     <div class="day-total">点击某天可切换；余额自动滚到下一天</div>
@@ -249,7 +249,7 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid
     <div class="reserve-big" id="reserveLeft">¥329.56</div>
     <div class="reserve-sub" id="reserveSub">未动用 · 备用金 ¥329.56</div>
     <div class="progress"><i id="reserveBar"></i></div>
-    <div class="reserve-note" id="reserveNote">每天预算合计 ¥2,240；超过每日预算合计的部分自动从备用金扣。备用金用完再超，就是当地预算超支。</div>
+    <div class="reserve-note" id="reserveNote">每天预算合计 ¥2,540；超过每日预算合计的部分自动从备用金扣。备用金用完再超，就是当地预算超支。</div>
   </section>
 
   <details class="card settings">
@@ -277,9 +277,9 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid
 
 const RESERVE = 329.56;
 const BUFFER = 0;
-const DATA_VERSION = 2;
+const DATA_VERSION = 3;
 const KEY = 'jejuLedger2027_v1';
-const DEFAULT_TOTAL = 6121.15;
+const DEFAULT_TOTAL = 6421.15;
 
 const DEFAULT_FIXED = [
   {id:'hotel',    label:'酒店5晚',                    amount:1122.44, paid:true},
@@ -304,7 +304,7 @@ const CAT_ORDER = ['eat','move','ticket','other','shop'];
 // 总预算或大项金额变化时，会按这些权重重新分配每日预算。
 const TRIP_DAYS = [
   {date:'2027-02-23', short:'2/23', week:'周二', place:'莲洞', title:'抵达济州', area:'抵达 / 市区', weight:130},
-  {date:'2027-02-24', short:'2/24', week:'周三', place:'牛岛', title:'牛岛自由行', area:'海岛 / 自由行', weight:600},
+  {date:'2027-02-24', short:'2/24', week:'周三', place:'牛岛', title:'牛岛自由行', area:'海岛 / 小猫快艇', weight:900},
   {date:'2027-02-25', short:'2/25', week:'周四', place:'东线', title:'涉地可支 + 城山日出峰', area:'东线 / 海岸', weight:450},
   {date:'2027-02-26', short:'2/26', week:'周五', place:'南线', title:'独立岩 + 正房瀑布 + 柱状节理带', area:'南线 / 海岸', weight:450},
   {date:'2027-02-27', short:'2/27', week:'周六', place:'市区', title:'市区购物休闲', area:'市区', weight:410},
