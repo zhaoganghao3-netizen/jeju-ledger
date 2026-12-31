@@ -1,4 +1,4 @@
-const CACHE = 'jeju-ledger-v3';
+const CACHE = 'jeju-ledger-v4';
 const ASSETS = ['./', './index.html', './manifest.json', './icon.svg', './icon-180.png', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {

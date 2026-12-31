@@ -156,11 +156,11 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid
   <div class="hero-inner">
     <div class="eyebrow">JEJU · 2027.02.23—02.28</div>
     <h1>济州岛记账</h1>
-    <div class="route">莲洞 <i>→</i> 咸德 <i>→</i> 牛岛 <i>→</i> 城山 <i>→</i> 榧子林 <i>→</i> 市区</div>
+    <div class="route">莲洞 <i>→</i> 牛岛 <i>→</i> 东线 <i>→</i> 南线 <i>→</i> 市区</div>
     <div class="hero-meta">
       <span>2人</span>
-      <span>总预算 <b id="heroBudget">¥6,000</b></span>
-      <span>东线环岛 · 乡下 → 市区</span>
+      <span>总预算 <b id="heroBudget">¥6,121.15</b></span>
+      <span>牛岛/东线/南线 · 乡下 → 市区</span>
     </div>
   </div>
 </header>
@@ -214,11 +214,11 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid
   <section class="card">
     <div class="card-head">
       <h2>总预算</h2>
-      <span class="hint" id="totalBudgetLabel">¥6,000</span>
+      <span class="hint" id="totalBudgetLabel">¥6,121.15</span>
     </div>
     <div class="stat-grid">
       <div><span>预算内已花</span><b id="totalSpent">¥1,122.44</b></div>
-      <div><span>预算内还剩</span><b id="totalLeft" class="good">¥4,877.56</b></div>
+      <div><span>预算内还剩</span><b id="totalLeft" class="good">¥4,998.71</b></div>
     </div>
     <div class="progress"><i id="totalBar"></i></div>
     <div class="total-sub" id="totalSub"></div>
@@ -227,9 +227,9 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid
 
   <details class="card settings fixed-card">
     <summary>大项预算 / 已付</summary>
-    <div class="settings-note">先只勾酒店已付；其他确定后再勾。改金额、勾“已付”；不勾不算已花。改金额或总预算后，每日预算会按原比例自动重算（备用金 ¥329.56、机动 ¥108.85 不变）。</div>
+    <div class="settings-note">先只勾酒店已付；其他确定后再勾。改金额、勾“已付”；不勾不算已花。改金额或总预算后，每日预算会按原比例自动重算（备用金 ¥329.56 不变）。机票先按 ¥1,900（一人含回程托运）。</div>
     <div id="fixedList"></div>
-    <div class="fixed-total">已付 <b id="fixedPaidTotal">¥1,122.44</b> · 待定 <b id="fixedPendingTotal">¥2,199.15</b></div>
+    <div class="fixed-total">已付 <b id="fixedPaidTotal">¥1,122.44</b> · 待定 <b id="fixedPendingTotal">¥2,429.15</b></div>
   </details>
 
   <section class="card">
@@ -264,30 +264,31 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid
       <button class="mini" id="exportBtn" type="button">导出数据</button>
       <button class="mini" id="clearBtn" type="button">清空记录</button>
     </div>
-    <div class="settings-note">规则：当天可花 = 当天基础预算 + 前一天结转；超支自动从第二天扣，省下自动滚到第二天；总额超过每日预算合计才动备用金；购物另算，不占 6K 预算。</div>
+    <div class="settings-note">规则：当天可花 = 当天基础预算 + 前一天结转；超支自动从第二天扣，省下自动滚到第二天；总额超过每日预算合计才动备用金；购物另算，不占总预算。</div>
     <div class="settings-note">数据只存在这台手机的浏览器里。换手机或清缓存会丢，重要的话先导出备份。</div>
   </details>
 </main>
 
-<div class="footer">数据只存在这台手机 · 离线可用 · 济州岛东线环岛账本</div>
+<div class="footer">数据只存在这台手机 · 离线可用 · 济州岛环岛账本</div>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
 'use strict';
 
 const RESERVE = 329.56;
-const BUFFER = 108.85;
+const BUFFER = 0;
+const DATA_VERSION = 2;
 const KEY = 'jejuLedger2027_v1';
-const DEFAULT_TOTAL = 6000;
+const DEFAULT_TOTAL = 6121.15;
 
 const DEFAULT_FIXED = [
-  {id:'hotel',    label:'酒店5晚',              amount:1122.44, paid:true},
-  {id:'flight',   label:'机票2张',              amount:1670,    paid:false},
-  {id:'train',    label:'杭州往返火车',          amount:225,     paid:false},
-  {id:'taxiMetro',label:'兰溪打车 + 机场地铁',   amount:106,     paid:false},
-  {id:'insurance',label:'保险2份',              amount:94,      paid:false},
-  {id:'sim',      label:'流量卡2张',            amount:83.08,   paid:false},
-  {id:'adapter',  label:'绿联转换插头',          amount:21.07,   paid:false}
+  {id:'hotel',    label:'酒店5晚',                    amount:1122.44, paid:true},
+  {id:'flight',   label:'机票2张（1人含回程托运）',    amount:1900,    paid:false},
+  {id:'train',    label:'杭州往返火车',                amount:225,     paid:false},
+  {id:'taxiMetro',label:'兰溪打车 + 机场地铁',         amount:106,     paid:false},
+  {id:'insurance',label:'保险2份',                    amount:94,      paid:false},
+  {id:'sim',      label:'流量卡2张',                  amount:83.08,   paid:false},
+  {id:'adapter',  label:'绿联转换插头',                amount:21.07,   paid:false}
 ];
 
 const CATS = {
@@ -299,18 +300,19 @@ const CATS = {
 };
 const CAT_ORDER = ['eat','move','ticket','other','shop'];
 
-// 每天预算的“权重”来自攻略：130 / 420 / 600 / 450 / 440 / 200。
+// 新攻略的每日预算权重：抵达130 / 牛岛600 / 东线450 / 南线450 / 市区410 / 返程200。
 // 总预算或大项金额变化时，会按这些权重重新分配每日预算。
 const TRIP_DAYS = [
   {date:'2027-02-23', short:'2/23', week:'周二', place:'莲洞', title:'抵达济州', area:'抵达 / 市区', weight:130},
-  {date:'2027-02-24', short:'2/24', week:'周三', place:'咸德', title:'咸德海岸 + 市区购物', area:'海岸 / 市区', weight:420},
-  {date:'2027-02-25', short:'2/25', week:'周四', place:'牛岛', title:'牛岛一日游', area:'海岛', weight:600},
-  {date:'2027-02-26', short:'2/26', week:'周五', place:'城山', title:'涉地可支 + 城山日出峰', area:'海岸', weight:450},
-  {date:'2027-02-27', short:'2/27', week:'周六', place:'榧子林', title:'榧子林 + 市区自由活动', area:'森林 / 市区', weight:440},
+  {date:'2027-02-24', short:'2/24', week:'周三', place:'牛岛', title:'牛岛自由行', area:'海岛 / 自由行', weight:600},
+  {date:'2027-02-25', short:'2/25', week:'周四', place:'东线', title:'涉地可支 + 城山日出峰', area:'东线 / 海岸', weight:450},
+  {date:'2027-02-26', short:'2/26', week:'周五', place:'南线', title:'独立岩 + 正房瀑布 + 柱状节理带', area:'南线 / 海岸', weight:450},
+  {date:'2027-02-27', short:'2/27', week:'周六', place:'市区', title:'市区购物休闲', area:'市区', weight:410},
   {date:'2027-02-28', short:'2/28', week:'周日', place:'返程', title:'济州返程', area:'返程 / 市区', weight:200}
 ];
 
 let state = loadState();
+saveState();
 let selectedDate = defaultDate();
 let curCat = 'eat';
 let toastTimer = null;
@@ -343,6 +345,15 @@ function loadState(){
     if (raw){
       const d = JSON.parse(raw);
       if (d && Array.isArray(d.items)){
+        // 旧版（上一版攻略）只保留记账明细，预算和大项按新攻略重置。
+        if (d.version !== DATA_VERSION){
+          return {
+            version: DATA_VERSION,
+            totalBudget: DEFAULT_TOTAL,
+            items: d.items.filter(x => x && x.date && Number(x.amount) > 0).map(normalizeItem),
+            fixed: DEFAULT_FIXED.map(x => ({...x}))
+          };
+        }
         const savedFixed = Array.isArray(d.fixed) ? d.fixed : [];
         const fixed = DEFAULT_FIXED.map(def => {
           const old = savedFixed.find(x => x && x.id === def.id);
@@ -355,6 +366,7 @@ function loadState(){
           };
         });
         return {
+          version: DATA_VERSION,
           totalBudget: Number(d.totalBudget) > 0 ? Number(d.totalBudget) : DEFAULT_TOTAL,
           items: d.items.filter(x => x && x.date && Number(x.amount) > 0).map(normalizeItem),
           fixed
@@ -362,7 +374,7 @@ function loadState(){
       }
     }
   }catch(e){}
-  return {totalBudget: DEFAULT_TOTAL, items: [], fixed: DEFAULT_FIXED.map(x => ({...x}))};
+  return {version: DATA_VERSION, totalBudget: DEFAULT_TOTAL, items: [], fixed: DEFAULT_FIXED.map(x => ({...x}))};
 }
 function normalizeItem(x){
   return {
@@ -702,6 +714,7 @@ function exportData(){
   const c = calculate();
   const data = {
     app: 'jeju-ledger',
+    version: DATA_VERSION,
     title: '济州岛 2027.02.23—02.28',
     totalBudget: state.totalBudget,
     fixed: state.fixed,
