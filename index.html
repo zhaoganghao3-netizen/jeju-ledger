@@ -159,7 +159,7 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid
     <div class="route">莲洞 <i>→</i> 牛岛 <i>→</i> 东线 <i>→</i> 南线 <i>→</i> 市区</div>
     <div class="hero-meta">
       <span>2人</span>
-      <span>总预算 <b id="heroBudget">¥6,208.15</b></span>
+      <span>总预算 <b id="heroBudget">¥6,145.15</b></span>
       <span>牛岛/东线/南线 · 乡下 → 市区</span>
     </div>
   </div>
@@ -214,11 +214,11 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid
   <section class="card">
     <div class="card-head">
       <h2>总预算</h2>
-      <span class="hint" id="totalBudgetLabel">¥6,208.15</span>
+      <span class="hint" id="totalBudgetLabel">¥6,145.15</span>
     </div>
     <div class="stat-grid">
       <div><span>预算内已花</span><b id="totalSpent">¥1,122.44</b></div>
-      <div><span>预算内还剩</span><b id="totalLeft" class="good">¥5,085.71</b></div>
+      <div><span>预算内还剩</span><b id="totalLeft" class="good">¥5,022.71</b></div>
     </div>
     <div class="progress"><i id="totalBar"></i></div>
     <div class="total-sub" id="totalSub"></div>
@@ -227,9 +227,9 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid
 
   <details class="card settings fixed-card">
     <summary>大项预算 / 已付</summary>
-    <div class="settings-note">先只勾酒店已付；其他确定后再勾。改金额、勾“已付”；不勾不算已花。改金额或总预算后，每日预算会按原比例自动重算（备用金 ¥329.56 不变）。机票 ¥1,687（879+808；1人往返托运、1人回程无托运）；小猫快艇已含在2/24每日预算，牛岛租车看情况、未单独列。</div>
+    <div class="settings-note">先只勾酒店已付；其他确定后再勾。改金额、勾“已付”；不勾不算已花。改金额或总预算后，每日预算会按原比例自动重算（备用金 ¥329.56 不变）。机票 ¥1,624（812×2；2人都有往返托运）；小猫快艇已含在2/24每日预算，牛岛租车看情况、未单独列。</div>
     <div id="fixedList"></div>
-    <div class="fixed-total">已付 <b id="fixedPaidTotal">¥1,122.44</b> · 待定 <b id="fixedPendingTotal">¥2,216.15</b></div>
+    <div class="fixed-total">已付 <b id="fixedPaidTotal">¥1,122.44</b> · 待定 <b id="fixedPendingTotal">¥2,153.15</b></div>
   </details>
 
   <section class="card">
@@ -277,13 +277,13 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid
 
 const RESERVE = 329.56;
 const BUFFER = 0;
-const DATA_VERSION = 5;
+const DATA_VERSION = 6;
 const KEY = 'jejuLedger2027_v1';
-const DEFAULT_TOTAL = 6208.15;
+const DEFAULT_TOTAL = 6145.15;
 
 const DEFAULT_FIXED = [
   {id:'hotel',    label:'酒店5晚',                    amount:1122.44, paid:true},
-  {id:'flight',   label:'机票2张（879+808）',          amount:1687,    paid:false},
+  {id:'flight',   label:'机票2张（812×2）',            amount:1624,    paid:false},
   {id:'train',    label:'杭州往返火车',                amount:225,     paid:false},
   {id:'taxiMetro',label:'兰溪打车 + 机场地铁',         amount:106,     paid:false},
   {id:'insurance',label:'保险2份',                    amount:94,      paid:false},
