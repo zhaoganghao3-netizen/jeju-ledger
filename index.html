@@ -158,7 +158,7 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid
   <div class="hero-inner">
     <div class="eyebrow">JEJU · 2027.02.23—02.28</div>
     <h1>济州岛记账</h1>
-    <div class="route">莲洞 <i>→</i> 牛岛 <i>→</i> 东线 <i>→</i> 南线 <i>→</i> 市区</div>
+    <div class="route">莲洞 <i>→</i> 牛岛+城山 <i>→</i> 咸德/月汀里 <i>→</i> 西南线 <i>→</i> 市区</div>
     <div class="hero-meta">
       <span>2人</span>
       <span>总预算 <b id="heroBudget">¥6,145.15</b></span>
@@ -302,13 +302,13 @@ const CATS = {
 };
 const CAT_ORDER = ['eat','move','ticket','other','shop'];
 
-// 新攻略的每日预算权重：抵达130 / 牛岛600 / 东线450 / 南线450 / 市区410 / 返程200。
+// 新攻略的每日预算权重：抵达130 / 牛岛+城山900 / 东线450 / 西南线450 / 市区410 / 返程200。
 // 总预算或大项金额变化时，会按这些权重重新分配每日预算。
 const TRIP_DAYS = [
   {date:'2027-02-23', short:'2/23', week:'周二', place:'莲洞', title:'抵达济州', area:'抵达 / 市区', weight:130},
-  {date:'2027-02-24', short:'2/24', week:'周三', place:'牛岛', title:'牛岛自由行', area:'海岛 / 小猫快艇', weight:900},
-  {date:'2027-02-25', short:'2/25', week:'周四', place:'东线', title:'涉地可支 + 城山日出峰', area:'东线 / 海岸', weight:450},
-  {date:'2027-02-26', short:'2/26', week:'周五', place:'南线', title:'独立岩 + 正房瀑布 + 柱状节理带', area:'南线 / 海岸', weight:450},
+  {date:'2027-02-24', short:'2/24', week:'周三', place:'牛岛/城山', title:'牛岛 + 城山日出峰', area:'牛岛 / 城山 / 小猫快艇', weight:900},
+  {date:'2027-02-25', short:'2/25', week:'周四', place:'东线', title:'咸德 + 涉地可支 + 月汀里', area:'东线 / 咸德 / 月汀里', weight:450},
+  {date:'2027-02-26', short:'2/26', week:'周五', place:'西+南', title:'挟才/金陵 + 柱状节理带', area:'西线 / 南线', weight:450},
   {date:'2027-02-27', short:'2/27', week:'周六', place:'市区', title:'市区购物休闲', area:'市区', weight:410},
   {date:'2027-02-28', short:'2/28', week:'周日', place:'返程', title:'济州返程', area:'返程 / 市区', weight:200}
 ];
