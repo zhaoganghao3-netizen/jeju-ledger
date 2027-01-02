@@ -134,6 +134,8 @@ details.settings[open] summary::after{content:"−"}
 .fixed-row:last-child{border-bottom:0}
 .fixed-name{flex:1;min-width:0;display:flex;align-items:center;gap:6px}
 .fixed-name input[type=checkbox]{width:16px;height:16px;accent-color:var(--teal);flex:0 0 16px}
+.fixed-name input[type=text]{flex:1;min-width:0;border:0;border-bottom:1px dashed var(--line);background:transparent;color:var(--ink);font:inherit;font-size:12.5px;padding:3px 2px;outline:none;border-radius:0}
+.fixed-name input[type=text]:focus{border-bottom-color:var(--teal2);background:var(--sand)}
 .fixed-row input[type=number]{flex:0 0 92px;width:92px;border:1px solid var(--line);background:var(--sand);color:var(--ink);border-radius:8px;padding:6px 8px;font-size:12.5px;text-align:right;outline:none}
 .fixed-total{font-size:11.5px;color:var(--muted);text-align:right;margin-top:8px}
 .fixed-total b{color:var(--ink)}
@@ -227,7 +229,7 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid
 
   <details class="card settings fixed-card">
     <summary>大项预算 / 已付</summary>
-    <div class="settings-note">先只勾酒店已付；其他确定后再勾。改金额、勾“已付”；不勾不算已花。改金额或总预算后，每日预算会按原比例自动重算（备用金 ¥329.56 不变）。机票 ¥1,624（812×2；2人都有往返托运）；小猫快艇已含在2/24每日预算，牛岛租车看情况、未单独列。</div>
+    <div class="settings-note">先只勾酒店已付；其他确定后再勾。大项的“名称”和“金额”都能直接点改，勾“已付”才算已花。改总预算只改总额，不会自动改大项；改总预算或大项后，每日预算会按比例重算（备用金 ¥329.56 不变）。机票 ¥1,624（812×2；2人都有往返托运）；小猫快艇已含在2/24每日预算，牛岛租车看情况、未单独列。</div>
     <div id="fixedList"></div>
     <div class="fixed-total">已付 <b id="fixedPaidTotal">¥1,122.44</b> · 待定 <b id="fixedPendingTotal">¥2,153.15</b></div>
   </details>
@@ -277,13 +279,13 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid
 
 const RESERVE = 329.56;
 const BUFFER = 0;
-const DATA_VERSION = 6;
+const DATA_VERSION = 7;
 const KEY = 'jejuLedger2027_v1';
 const DEFAULT_TOTAL = 6145.15;
 
 const DEFAULT_FIXED = [
   {id:'hotel',    label:'酒店5晚',                    amount:1122.44, paid:true},
-  {id:'flight',   label:'机票2张（812×2）',            amount:1624,    paid:false},
+  {id:'flight',   label:'机票2张',                     amount:1624,    paid:false},
   {id:'train',    label:'杭州往返火车',                amount:225,     paid:false},
   {id:'taxiMetro',label:'兰溪打车 + 机场地铁',         amount:106,     paid:false},
   {id:'insurance',label:'保险2份',                    amount:94,      paid:false},
@@ -359,8 +361,10 @@ function loadState(){
           const old = savedFixed.find(x => x && x.id === def.id);
           if (!old) return {...def};
           const amount = Number(old.amount);
+          const label = String(old.label || def.label).trim().slice(0, 30) || def.label;
           return {
             ...def,
+            label,
             amount: Number.isFinite(amount) && amount >= 0 ? round2(amount) : def.amount,
             paid: !!old.paid
           };
@@ -644,14 +648,32 @@ function render(){
 
 function renderFixed(c){
   $('fixedList').innerHTML = state.fixed.map(x => `<div class="fixed-row">
-    <label class="fixed-name"><input type="checkbox" data-fid="${x.id}" ${x.paid ? 'checked' : ''}> ${escapeHtml(x.label)}</label>
-    <input type="number" data-fid="${x.id}" value="${x.amount}" step="0.01" min="0" inputmode="decimal" aria-label="${escapeHtml(x.label)}金额">
+    <label class="fixed-name">
+      <input type="checkbox" data-fid="${x.id}" ${x.paid ? 'checked' : ''}>
+      <input type="text" class="fixed-label" data-fid="${x.id}" value="${escapeHtml(x.label)}" maxlength="30" aria-label="项目名称" title="项目名称，可直接改">
+    </label>
+    <input type="number" data-fid="${x.id}" value="${x.amount}" step="0.01" min="0" inputmode="decimal" aria-label="${escapeHtml(x.label)}金额" title="金额，可直接改">
   </div>`).join('');
   document.querySelectorAll('#fixedList input[type=checkbox]').forEach(el => {
     el.onchange = () => {
       const f = state.fixed.find(x => x.id === el.dataset.fid);
       if (!f) return;
       f.paid = el.checked;
+      saveState();
+      render();
+    };
+  });
+  document.querySelectorAll('#fixedList input[type=text]').forEach(el => {
+    el.onchange = () => {
+      const f = state.fixed.find(x => x.id === el.dataset.fid);
+      if (!f) return;
+      const v = el.value.trim();
+      if (!v){
+        toast('名称不能为空');
+        render();
+        return;
+      }
+      f.label = v.slice(0, 30);
       saveState();
       render();
     };
