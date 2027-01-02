@@ -1,4 +1,4 @@
-const CACHE = 'jeju-ledger-v10';
+const CACHE = 'jeju-ledger-v11';
 const ASSETS = ['./', './index.html', './manifest.json', './icon.svg', './icon-180.png', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
@@ -17,7 +17,13 @@ self.addEventListener('activate', e => {
 
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
+  const url = new URL(e.request.url);
+  if (url.origin !== self.location.origin) return;
+  // PDF/Word 链接直接交给浏览器，不要被 PWA 缓存或离线回退成首页
+  if (/\.(pdf|docx)$/i.test(url.pathname)) return;
   if (e.request.mode === 'navigate') {
+    const appPath = new URL('./', self.location).pathname;
+    if (url.pathname !== appPath && url.pathname !== appPath + 'index.html') return;
     e.respondWith(
       fetch(e.request)
         .then(r => {
